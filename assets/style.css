@@ -173,6 +173,7 @@ section{padding:96px 0;position:relative}
 .footer .legalbar{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
 .footer .legalbar a{color:var(--dim);font-size:13px;text-decoration:none;margin-left:18px}
 .footer .legalbar a:hover{color:#fff}
+.footer .legalbar .gdlink img{display:inline-block;width:auto;height:11px;margin-right:2px;vertical-align:-1px;opacity:.85}.footer .legalbar .gdlink:hover img{opacity:1}
 .footer .yt{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 15px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-2);padding:12px 16px;margin-top:4px}
 .footer .yt:hover{border-color:var(--red)}
 .footer .yt svg{width:22px;height:16px}
