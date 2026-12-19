@@ -222,3 +222,8 @@ section{padding:96px 0;position:relative}
 .footer .social{gap:12px}.footer .social a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#d3d0cc}.footer .social svg{width:20px;height:20px;flex-shrink:0;color:#fff;transition:color .15s}.footer .social span{display:flex;flex-direction:column;line-height:1.25;font-size:14px}.footer .social b{font:700 12px/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}.footer .social a:hover svg{color:var(--red)}.footer .social a:hover{text-decoration:none}
 .footer .social.icons{flex-direction:row;flex-wrap:wrap;gap:10px}.footer .social.icons a{width:44px;height:44px;justify-content:center;border:1px solid var(--line-2);gap:0;transition:border-color .15s,background .15s}.footer .social.icons a:hover{border-color:var(--red);background:rgba(215,25,32,.12)}.footer .social.icons span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:1020px){.footer .wrap>div:has(.social){grid-column:1/-1}}
+
+/* Logo animation in the hero viewfinder: black in the video disappears into the page. Without it (reduced motion, no video) the still logo shows. */
+.frame video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;pointer-events:none}
+.frame.play video{display:block}
+.frame.play img{visibility:hidden}

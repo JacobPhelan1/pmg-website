@@ -15,3 +15,13 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 // Live timecode on the home hero frame
 const tc=document.querySelector('.frame .tc');
 if(tc){const t0=performance.now(),p=n=>String(n).padStart(2,'0');const tick=()=>{const s=(performance.now()-t0)/1000;tc.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(Math.floor(s)%60)}:${p(Math.floor(s*30)%30)}`;requestAnimationFrame(tick)};tick()}
+
+// PMG logo animation in the hero viewfinder: plays once and holds on the full logo. Click it to see it again.
+const frame=document.querySelector('.frame.play');
+if(frame){
+  const v=frame.querySelector('video'),still=()=>frame.classList.remove('play'),play=()=>v.play().catch(still);
+  v.addEventListener('error',still);
+  // On a phone the viewfinder starts below the buttons: wait until it is on screen.
+  if('IntersectionObserver' in window){const see=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){see.disconnect();play()}},{threshold:.6});see.observe(frame)}else play();
+  frame.addEventListener('click',()=>{if(v.ended){v.currentTime=0;play()}});
+}
